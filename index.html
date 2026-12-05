@@ -136,6 +136,9 @@ h1{font-size:30px}.brand i{width:32px;height:32px;font-size:15px}
 .stack td.empty{display:block}
 .days{grid-template-columns:repeat(7,minmax(0,1fr))}.day{min-height:96px}.sum{margin-left:0;width:100%}
 table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;flex:none}.stack td.t{display:block}.stack td.t::before{content:none}tr.soon td:first-child{box-shadow:none}}
+.epq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px;font-size:12.5px}.epq b{color:#13284f;margin-right:2px}.epq button{border:1px solid #c9d3e6;background:#fff;color:#13284f;border-radius:999px;padding:5px 10px;font:600 12px Inter,sans-serif;cursor:pointer}.epq button.on{background:#ff7a1a;border-color:#ff7a1a;color:#fff}.epq small{font-weight:500;opacity:.75}
+/*compact*/.band.cal{padding-block:14px}.calh{margin-bottom:6px}.calh h2{font-size:15px}.leg{font-size:11.5px}.charts[hidden]{display:none}.days{gap:2px}.day{min-height:78px;gap:2px;padding:2px 1px 0}.cnt{font-size:11px}.dl{font-size:10.5px;padding-top:2px;margin-top:2px;border-top-width:1.5px}.dl b{font-size:13px}
+@media(max-width:600px){.days{grid-template-columns:repeat(14,minmax(0,1fr))}.day{min-height:70px}.dl{font-size:9px}.dl b{font-size:11.5px}.dl .m{display:none}}
 </style>
 </head>
 <body>
@@ -147,9 +150,9 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </div></header>
 
 <section class="band cal" aria-label="Closing date calendar"><div class="wrap">
-<div class="calh"><h2>Closing dates, next 14 days</h2><span class="leg"><span><i style="background:var(--hot)"></i>Closing within 3 days</span></span></div>
+<div class="calh"><h2>Closing, next 14 days</h2><span class="leg"><span><i style="background:var(--hot)"></i>Closing within 3 days</span></span></div>
 <div class="days" id="days"></div>
-<div class="charts" id="charts"></div>
+<div class="charts" id="charts" hidden></div>
 <p class="note" style="margin:8px 0 0">Tap a bar to filter the list.</p>
 </div></section>
 
@@ -160,6 +163,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div><label for="fc">Category</label><select id="fc"></select></div>
 <div><label for="fn">State</label><select id="fn"></select></div>
 </div>
+<div class="epq" id="epq"><b>EP code:</b><button data-k="221001">221001 <small>Building cleaning</small></button><button data-k="221002">221002 <small>Area cleaning</small></button><button data-k="221003">221003 <small>Waste removal</small></button></div>
 <details class="more"><summary>More filters</summary>
 <div class="ctl c3">
 <div><label for="fs">Sector</label><select id="fs"></select></div>
@@ -261,7 +265,7 @@ const wkOf=x=>{if(!x.T)return"Unconfirmed";const d=(x.T-today)/864e5;return d<3?
 const past=x=>x.T&&x.T<=now;
 const cmp=(a,b)=>{const pa=past(a)?1:0,pb=past(b)?1:0;if(pa!==pb)return pa-pb;const f=st.sort;let A,B;if(f==="tt"){A=a.T?+a.T:9e15;B=b.T?+b.T:9e15}else if(f==="ik"){A=a.I?+a.I:(st.dir<0?-1:9e15);B=b.I?+b.I:(st.dir<0?-1:9e15)}else if(f==="k"){A=a.codes[0]||"z";B=b.codes[0]||"z"}else{A=(a[f]||"").toLowerCase();B=(b[f]||"").toLowerCase()}return(A>B?1:A<B?-1:0)*st.dir};
 const cal=()=>{let h="";const mx=Math.max(1,...Array.from({length:14},(_,i)=>{const d=new Date(today.getFullYear(),today.getMonth(),today.getDate()+i);return open.filter(x=>x.T&&dayK(x.T)===dayK(d)).length}));for(let i=0;i<14;i++){const d=new Date(today.getFullYear(),today.getMonth(),today.getDate()+i),k=dayK(d),xs=open.filter(x=>x.T&&dayK(x.T)===k);
-h+=`<button type="button" class="day${d.getDay()%6===0?" we":""}${i<=3&&xs.length?" hot":""}${st.day===k?" on":""}" data-k="${k}" aria-label="${fd(d)}: ${xs.length} tenders closing">${xs.length?`<span class="cnt">${xs.length}</span>`:""}${xs.length?`<span class="col" style="height:${Math.round(xs.length/mx*100)}px"></span>`:""}<span class="dl">${HR[d.getDay()]}<b>${d.getDate()}</b>${i===0?"Today":BL[d.getMonth()]}</span></button>`}
+h+=`<button type="button" class="day${d.getDay()%6===0?" we":""}${i<=3&&xs.length?" hot":""}${st.day===k?" on":""}" data-k="${k}" aria-label="${fd(d)}: ${xs.length} tenders closing">${xs.length?`<span class="cnt">${xs.length}</span>`:""}${xs.length?`<span class="col" style="height:${Math.round(xs.length/mx*40)}px"></span>`:""}<span class="dl">${HR[d.getDay()]}<b>${d.getDate()}</b>${i===0?"Today":`<span class="m">${BL[d.getMonth()]}</span>`}</span></button>`}
 $("days").innerHTML=h};
 const kp=()=>{const s3=open.filter(x=>x.left!==null&&x.left<=3).length,lv=open.filter(x=>x.L&&x.L>now).length,uk=open.filter(x=>!x.T).length;
 $("kp").innerHTML=`<div><b>${open.length}</b><span>open tenders</span></div><div><b>${s3}</b><span>closing within 3 days</span></div><div><b>${lv}</b><span>upcoming briefings</span></div><div><b>${uk}</b><span>unconfirmed closing dates</span></div>`};
@@ -284,9 +288,10 @@ return sep+`<tr class="${soon?"soon":""}${ps?" past":""}"><td data-l="Closing"><
 <td data-l="Category"><span class="pill" style="background:${CC[x.c]||"var(--mut)"}">${esc(x.c)}</span></td></tr>`}).join(""):`<tr><td colspan="5" class="empty">No matching tenders. Try resetting the filters.</td></tr>`;
 $("sum").textContent=xs.filter(x=>!past(x)).length+" open, "+xs.filter(past).length+" closed"+(st.day?" (selected date)":"");
 document.querySelectorAll("th[data-s]").forEach(th=>th.setAttribute("aria-sort",th.dataset.s===st.sort?(st.dir>0?"ascending":"descending"):"none"));
-try{localStorage.setItem("asabfm",JSON.stringify({q:$("q").value,fc:$("fc").value,fs:$("fs").value,fn:$("fn").value,fk:$("fk").value}))}catch(e){}
+document.querySelectorAll("#epq button").forEach(b=>b.classList.toggle("on",$("fk").value===b.dataset.k));try{localStorage.setItem("asabfm",JSON.stringify({q:$("q").value,fc:$("fc").value,fs:$("fs").value,fn:$("fn").value,fk:$("fk").value}))}catch(e){}
 cal();charts();return xs};
 $("src").innerHTML=S.map(s=>`<div><b>${esc(s.n)}</b><em>${esc(s.s)}</em><p>${esc(s.d)}</p></div>`).join("");
+document.querySelectorAll("#epq button").forEach(b=>b.addEventListener("click",()=>{const f=$("fk");f.value=f.value===b.dataset.k?"":b.dataset.k;if(f.value!==b.dataset.k&&f.value!==""){}render()}));
 ["q","fp","fc","fs","fn","fk","f14","fsoon","funk","fpast"].forEach(id=>$(id).addEventListener("input",render));
 $("charts").addEventListener("click",e=>{const b=e.target.closest(".br");if(!b)return;const f=b.dataset.f,v=b.dataset.v;if(f==="fw"){st.wk=st.wk===v?null:v}else{const el=$(f);el.value=el.value===v?"":v}render();if(matchMedia("(max-width:600px)").matches)document.getElementById("tb").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"})});
 $("days").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;st.day=st.day===b.dataset.k?null:b.dataset.k;render()});
