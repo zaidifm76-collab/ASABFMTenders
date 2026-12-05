@@ -3,7 +3,7 @@
    k kod bidang, ik tarikh iklan/buka, lt lawatan tapak/taklimat, tt tarikh tutup (YYYY-MM-DDTHH:MM, waktu Malaysia),
    v nilai indikatif, st status khas (award), src sumber, u pautan, note catatan.
    Medan kosong ("") bermaksud tidak dinyatakan / belum disahkan. */
-window.ASAB_UPDATED = "2026-12-05T11:05";
+window.ASAB_UPDATED = "2026-12-05T11:50";
 window.ASAB_TENDERS = [
 {t:"Perkhidmatan Membersih Dan Mencuci Pejabat Jabatan Keselamatan Dan Kesihatan Pekerjaan Perak",a:"JKKP Perak (KESUMA)",s:"Federal Government",n:"Perak",c:"Cleaning",j:"Quotation",r:"QT260000000034178",k:"MOF 221001",ik:"2026-11-28",lt:"",tt:"2026-12-05T12:00",v:"RM194k",src:"MyProcurement via CoTender",u:"https://cotender.my/t/perkhidmatan-membersih-dan-mencuci-pejabat-jabatan-keselamatan-dan-kesihatan-pek-97c5caf9-93d4-4f3b-b739-46733eea60fb"},
 {t:"Perkhidmatan Penyelenggaraan Kawasan Luar Bangunan Dan Landskap Bagi Zon A Di Kampus UiTM Cawangan Kelantan (1 tahun)",a:"UiTM Cawangan Kelantan",s:"Education",n:"Kelantan",c:"Landscape",j:"Quotation",r:"",k:"MOF 221002, 221003",ik:"2026-11-18",lt:"Mandatory briefing & site visit 22 Nov 2026",tt:"2026-12-06T12:00",v:"",src:"CoTender",u:"https://cotender.my/t/perkhidmatan-penyelenggaraan-kawasan-luar-bangunan-dan-landskap-bagi-zon-a-di-ka-a8333288-b67b-4fe5-b2ed-6fce4ce429bd"},
