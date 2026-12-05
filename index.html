@@ -139,11 +139,12 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 .epq{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px;font-size:12.5px}.epq b{color:#13284f;margin-right:2px}.epq button{border:1px solid #c9d3e6;background:#fff;color:#13284f;border-radius:999px;padding:5px 10px;font:600 12px Inter,sans-serif;cursor:pointer}.epq button.on{background:#ff7a1a;border-color:#ff7a1a;color:#fff}.epq small{font-weight:500;opacity:.75}
 /*compact*/.band.cal{padding-block:14px}.calh{margin-bottom:6px}.calh h2{font-size:15px}.leg{font-size:11.5px}.charts[hidden]{display:none}.days{gap:2px}.day{min-height:78px;gap:2px;padding:2px 1px 0}.cnt{font-size:11px}.dl{font-size:10.5px;padding-top:2px;margin-top:2px;border-top-width:1.5px}.dl b{font-size:13px}
 @media(max-width:600px){.days{grid-template-columns:repeat(14,minmax(0,1fr))}.day{min-height:70px}.dl{font-size:9px}.dl b{font-size:11.5px}.dl .m{display:none}}
+.topr{position:absolute;top:6px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;z-index:2}.topr .mzz{position:static}.clk{display:flex;flex-direction:column;align-items:flex-end;padding:6px 12px;border-radius:8px;background:rgba(6,14,32,.55);border:1px solid rgba(255,122,26,.55);line-height:1.1}.clk b{font:700 24px "Space Grotesk",monospace;font-variant-numeric:tabular-nums;color:#ff7a1a;letter-spacing:1px}.clk span{font:500 11.5px Inter,sans-serif;color:#dbe4f5;margin-top:2px}@media(max-width:560px){.topr{position:static;order:-1;width:100%;flex-direction:row-reverse;justify-content:space-between;align-items:center}.clk{flex-direction:row;align-items:baseline;gap:8px;padding:4px 9px}.clk b{font-size:16px}.clk span{font-size:10.5px;margin:0}.strip .brand{margin-top:4px}}
 </style>
 </head>
 <body>
 <header class="band strip"><div class="wrap">
-<div class="mzz">MZZ Digital Development&reg;</div>
+<div class="topr"><div class="clk" aria-label="Current Malaysia time"><b id="clkT">--:--:--</b><span id="clkD"></span></div><div class="mzz">MZZ Digital Development&reg;</div></div>
 <div><div class="brand"><i>FM</i><span>Project · Business Development · Tender</span></div><h1><span class="o">ASAB-FM</span> Daily Tenders Update</h1>
 <p id="upd">Open cleaning, landscape &amp; housekeeping tenders</p></div>
 <div class="kp" id="kp"></div>
@@ -305,5 +306,6 @@ kp();render();
 if(matchMedia("(max-width:600px)").matches)$("flt").open=false;
 }
 </script>
+<script>(function(){const T=document.getElementById("clkT"),D=document.getElementById("clkD");const ft=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kuala_Lumpur",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});const fd=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Kuala_Lumpur",weekday:"short",day:"numeric",month:"short",year:"numeric"});const tick=()=>{const n=new Date();T.textContent=ft.format(n);D.textContent=fd.format(n)+" · MYT"};tick();setInterval(tick,1000)})();</script>
 </body>
 </html>
