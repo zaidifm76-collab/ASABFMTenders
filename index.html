@@ -146,7 +146,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <header class="band strip"><div class="wrap">
 <div class="topr"><div class="clk" aria-label="Current Malaysia time"><b id="clkT">--:--:--</b><span id="clkD"></span></div><div class="mzz">MZZ Digital Development&reg;</div></div>
 <div><div class="brand"><i>FM</i><span>Project · Business Development · Tender</span></div><h1><span class="o">ASAB-FM</span> Daily Tenders Update</h1>
-<p id="upd">Open cleaning, landscape &amp; housekeeping tenders</p></div>
+</div>
 <div class="kp" id="kp"></div>
 </div></header>
 
@@ -255,7 +255,6 @@ opts($("fn"),uniq(x=>[x.n]),"All states");
 opts($("fk"),uniq(x=>x.codes),"All codes");
 opts($("fp"),uniq(x=>[x.P]),"All sources");
 const up=pd(window.ASAB_UPDATED);
-$("upd").textContent="Open cleaning, landscape & housekeeping tenders across Malaysia. Updated "+fd(up)+", "+ft(up)+".";
 void Object.entries(CC).map(([k,v])=>`<span><i style="background:${v}"></i>${esc(k)}</span>`).join("");
 let st={day:null,wk:null,sort:"ik",dir:-1};
 try{const s=JSON.parse(localStorage.getItem("asabfm")||"{}");["q","fc","fs","fn","fk"].forEach(k=>{if(s[k])$(k).value=s[k]})}catch(e){}
