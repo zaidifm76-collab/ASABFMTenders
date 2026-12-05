@@ -140,6 +140,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 /*compact*/.band.cal{padding-block:14px}.calh{margin-bottom:6px}.calh h2{font-size:15px}.leg{font-size:11.5px}.charts[hidden]{display:none}.days{gap:2px}.day{min-height:78px;gap:2px;padding:2px 1px 0}.cnt{font-size:11px}.dl{font-size:10.5px;padding-top:2px;margin-top:2px;border-top-width:1.5px}.dl b{font-size:13px}
 @media(max-width:600px){.days{grid-template-columns:repeat(14,minmax(0,1fr))}.day{min-height:70px}.dl{font-size:9px}.dl b{font-size:11.5px}.dl .m{display:none}}
 .topr{position:absolute;top:6px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:4px;z-index:2}.topr .mzz{position:static}.clk{display:flex;flex-direction:column;align-items:center;min-width:150px;padding:8px 14px 7px;border-radius:10px;background:rgba(6,14,32,.6);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 -3px 0 #ff7a1a}.clkt{display:flex;align-items:baseline;gap:3px;font-family:"Space Grotesk",monospace;font-variant-numeric:tabular-nums;line-height:1}.clkt b{font-size:28px;font-weight:700;color:#fff;letter-spacing:.5px}.clkt i{font-style:normal;font-size:14px;font-weight:600;color:#ff7a1a;width:18px}.clkd{display:flex;gap:6px;align-items:center;margin-top:5px;padding-top:5px;border-top:1px solid rgba(255,255,255,.14);font:600 10.5px Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#c9d6ee}.clkd em{font-style:normal;color:#ff9a4d}@media(max-width:560px){.topr{position:static;order:-1;width:100%;flex-direction:row-reverse;justify-content:space-between;align-items:center}.clk{flex-direction:row;align-items:center;gap:10px;min-width:0;padding:5px 10px 6px;box-shadow:inset 0 -2px 0 #ff7a1a}.clkt b{font-size:17px}.clkt i{font-size:11px;width:14px}.clkd{margin:0;padding:0 0 0 10px;border-top:0;border-left:1px solid rgba(255,255,255,.18);font-size:9.5px;letter-spacing:.5px}.strip .brand{margin-top:4px}}
+.tabs{display:flex;gap:8px;max-width:1240px;margin:0 auto;padding:12px max(4vw,16px) 0;flex-wrap:wrap}.tabs button{flex:1 1 220px;display:flex;justify-content:center;align-items:center;gap:8px;padding:11px 14px;border:1px solid var(--line);border-bottom:3px solid transparent;border-radius:10px;background:var(--bg);color:var(--ink);font:700 15px "Space Grotesk",Inter,sans-serif;cursor:pointer}.tabs button span{min-width:26px;padding:1px 8px;border-radius:999px;background:var(--zone);font:700 12.5px Inter,sans-serif;color:var(--mut)}.tabs button.on{background:#13284f;color:#fff;border-color:#13284f;border-bottom-color:var(--or)}.tabs button.on span{background:var(--or);color:#13284f}@media(max-width:560px){.tabs{gap:6px;padding-top:10px}.tabs button{flex:1 1 0;font-size:13px;padding:9px 6px}}
 </style>
 </head>
 <body>
@@ -149,6 +150,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 </div>
 <div class="kp" id="kp"></div>
 </div></header>
+<nav class="tabs" id="tabs" role="tablist" aria-label="Tender type"></nav>
 
 <section class="band cal" aria-label="Closing date calendar"><div class="wrap">
 <div class="calh"><h2>Closing, next 14 days</h2><span class="leg"><span><i style="background:var(--hot)"></i>Closing within 3 days</span></span></div>
@@ -235,7 +237,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 {
 const T=(window.ASAB_TENDERS||[]).map((x,i)=>({...x,i}));
 const S=window.ASAB_SOURCES||[];
-const CC={"Cleaning":"var(--c1)","Landscape":"var(--c2)","Cleaning & Landscape":"var(--c4)","Housekeeping":"var(--c3)","Integrated FM":"var(--c5)"};
+const CC={"Cleaning":"var(--c1)","Landscape":"var(--c2)","Cleaning & Landscape":"var(--c4)","Housekeeping":"var(--c3)","Integrated FM":"var(--c5)","M&E Maintenance":"var(--c3)"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pd=s=>{if(!s)return null;const m=s.match(/(\d+)-(\d+)-(\d+)(?:T(\d+):(\d+))?/);return m?new Date(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)):null};
 const BL=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],HR=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -245,7 +247,7 @@ const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate
 const dayK=d=>d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();
 const plat=x=>/MyProcurement/.test(x.src)?"ePerolehan / MyProcurement":/DBKL/.test(x.src)?"ePerolehan DBKL":/TenderDB/.test(x.src)?"TenderDB":/MalaysiaTenders/.test(x.src)?"MalaysiaTenders":/TenderDirect/.test(x.src)?"TenderDirect":/CoTender/.test(x.src)?"CoTender":/Tenderpanel/.test(x.src)?"Tenderpanel":"Agency portal";
 T.forEach(x=>{x.P=plat(x);x.T=pd(x.tt);x.I=pd(x.ik);x.L=pd(x.lv);x.left=x.T?(x.T-now)/864e5:null;x.codes=(x.k.match(/\d{6}/g)||[])});
-const open=T.filter(x=>!x.T||x.T>now);
+const allOpen=T.filter(x=>!x.T||x.T>now);const isFM=x=>x.c==="Integrated FM"||x.c==="M&E Maintenance";let open=allOpen;const inTab=x=>(st.tab==="FM")===isFM(x);
 const $=id=>document.getElementById(id);
 const opts=(el,arr,all)=>{el.innerHTML=`<option value="">${all}</option>`+arr.map(v=>`<option>${esc(v)}</option>`).join("")};
 const uniq=f=>[...new Set(T.flatMap(f))].filter(Boolean).sort();
@@ -256,10 +258,10 @@ opts($("fk"),uniq(x=>x.codes),"All codes");
 opts($("fp"),uniq(x=>[x.P]),"All sources");
 const up=pd(window.ASAB_UPDATED);
 void Object.entries(CC).map(([k,v])=>`<span><i style="background:${v}"></i>${esc(k)}</span>`).join("");
-let st={day:null,wk:null,sort:"ik",dir:-1};
+let st={day:null,wk:null,sort:"ik",dir:-1,tab:"CL"};try{if(localStorage.getItem("asabfmTab")==="FM")st.tab="FM"}catch(e){}
 try{const s=JSON.parse(localStorage.getItem("asabfm")||"{}");["q","fc","fs","fn","fk"].forEach(k=>{if(s[k])$(k).value=s[k]})}catch(e){}
 const filt=()=>{const q=$("q").value.trim().toLowerCase(),p=$("fp").value,c=$("fc").value,s=$("fs").value,n=$("fn").value,k=$("fk").value;
-return T.filter(x=>(!q||[x.t,x.a,x.r,x.k,x.n,x.s,x.c].join(" ").toLowerCase().includes(q))&&(!p||x.P===p)&&(!c||x.c===c)&&(!s||x.s===s)&&(!n||x.n===n)&&(!k||x.codes.includes(k))
+return T.filter(x=>inTab(x)&&(!q||[x.t,x.a,x.r,x.k,x.n,x.s,x.c].join(" ").toLowerCase().includes(q))&&(!p||x.P===p)&&(!c||x.c===c)&&(!s||x.s===s)&&(!n||x.n===n)&&(!k||x.codes.includes(k))
 &&(!$("f14").checked||(x.I&&(today-x.I)/864e5<=14))&&(!$("fsoon").checked||(x.left!==null&&x.left<=3))&&($("funk").checked||x.T)&&($("fpast").checked||!past(x))&&(!st.day||(x.T&&dayK(x.T)===st.day))&&(!st.wk||wkOf(x)===st.wk))};
 const wkOf=x=>{if(!x.T)return"Unconfirmed";const d=(x.T-today)/864e5;return d<3?"0–2 days":d<7?"3–6 days":d<14?"7–13 days":"14+ days"};
 const past=x=>x.T&&x.T<=now;
@@ -277,7 +279,7 @@ const W=["0–2 days","3–6 days","7–13 days","14+ days","Unconfirmed"];
 const P=[{id:"fc",h:"By category",f:x=>x.c,col:k=>CC[k]||"var(--mut)"},{id:"fw",h:"Time to close",f:wk,col:k=>k==="0–2 days"?"var(--hot)":k==="Unconfirmed"?"var(--mut)":"var(--c4)",ord:W}];
 $("charts").innerHTML=P.map(p=>{let g=grp(p.f);if(p.top&&g.length>p.top)g=g.slice(0,p.top);if(p.ord)g=p.ord.map(k=>[k,(g.find(e=>e[0]===k)||[0,0])[1]]);const mx=Math.max(1,...g.map(e=>e[1]));const cur=p.id==="fw"?st.wk:$(p.id).value;
 return `<div class="ch"><h3>${p.h}<small>${op.length} open</small></h3>${g.map(([k,v])=>`<button type="button" class="br${cur===k?" on":""}" data-f="${p.id}" data-v="${esc(k)}" aria-pressed="${cur===k}"><span class="lb" title="${esc(k)}">${esc(k)}</span><span class="tr"><span class="fl" style="width:${v/mx*100}%;background:${p.col(k)}"></span></span><span class="nm">${v}</span></button>`).join("")}</div>`}).join("")};
-const render=()=>{const xs=filt().sort(cmp);
+const render=()=>{open=allOpen.filter(inTab);kp();tabs();const xs=filt().sort(cmp);
 let sepDone=false;
 $("rows").innerHTML=xs.length?xs.map(x=>{const ps=past(x);const soon=!ps&&x.left!==null&&x.left<=3;const lv=x.L&&x.L>now;
 const sep=ps&&!sepDone?(sepDone=true,`<tr class="sep"><td colspan="5">Closed (moved to bottom)</td></tr>`):"";
@@ -297,11 +299,13 @@ $("charts").addEventListener("click",e=>{const b=e.target.closest(".br");if(!b)r
 $("days").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;st.day=st.day===b.dataset.k?null:b.dataset.k;render()});
 document.querySelector("thead").addEventListener("click",e=>{const th=e.target.closest("th[data-s]");if(!th)return;st.dir=st.sort===th.dataset.s?-st.dir:(th.dataset.s==="ik"?-1:1);st.sort=th.dataset.s;if([...$("srt").options].some(o=>o.value===st.sort))$("srt").value=st.sort;render()});
 $("srt").addEventListener("input",()=>{st.sort=$("srt").value;st.dir=st.sort==="ik"?-1:1;render()});
-$("reset").addEventListener("click",()=>{["q","fp","fc","fs","fn","fk"].forEach(k=>$(k).value="");$("f14").checked=false;$("fsoon").checked=false;$("funk").checked=true;$("fpast").checked=true;st={day:null,wk:null,sort:"ik",dir:-1};$("srt").value="ik";render()});
+$("reset").addEventListener("click",()=>{["q","fp","fc","fs","fn","fk"].forEach(k=>$(k).value="");$("f14").checked=false;$("fsoon").checked=false;$("funk").checked=true;$("fpast").checked=true;st={day:null,wk:null,sort:"ik",dir:-1,tab:st.tab};$("srt").value="ik";render()});
 const toast=m=>{const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)};
 $("copy").addEventListener("click",async()=>{const xs=render().filter(x=>!past(x));const txt="*ASAB-FM Daily Tenders Update* ("+fd(today)+")\n\n"+xs.map((x,i)=>`${i+1}. ${x.t}\n   ${x.a}${x.r?" | "+x.r:""}\n   Code: ${x.k||"-"} | Closes: ${x.T?fd(x.T)+" "+ft(x.T):"unconfirmed"}${x.lt?"\n   Briefing/visit: "+x.lt:""}\n   ${x.u}`).join("\n\n");
 try{await navigator.clipboard.writeText(txt);toast("List of "+xs.length+" tenders copied")}catch(e){toast("Copy failed. Please select the text manually.")}});
-kp();render();
+const tabs=()=>{const n=t=>allOpen.filter(x=>(t==="FM")===isFM(x)).length;$("tabs").innerHTML=[["CL","Cleaning &amp; Landscape"],["FM","Facility Management (FM)"]].map(([t,l])=>`<button type="button" role="tab" aria-selected="${st.tab===t}" class="${st.tab===t?"on":""}" data-t="${t}">${l}<span>${n(t)}</span></button>`).join("")};
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b||b.dataset.t===st.tab)return;st.tab=b.dataset.t;st.day=null;st.wk=null;$("fc").value="";try{localStorage.setItem("asabfmTab",st.tab)}catch(e){}render()});
+render();
 if(matchMedia("(max-width:600px)").matches)$("flt").open=false;
 }
 </script>
